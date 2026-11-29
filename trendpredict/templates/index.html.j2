@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendPredict - Fashion Trend Tracker</title>
+<meta name="description" content="Fashion trend scores for items, colors, materials and aesthetics, with outfit concepts built from what is gaining share.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --face: #c0c0c0; --shadow: #808080; --hi: #fff; --ink: #000; --paper: #fff;
+    --title-a: #000080; --title-b: #1084d0; --term: #00ff00; --note: #ffffcc;
+    --emerging: #b00020; --rising: #c05a00; --core: #000080; --stable: #404040; --declining: #606060; --tracking: #006060;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Courier New", monospace; background: var(--face); color: var(--ink); line-height: 1.4; padding: 16px; }
+  .window { max-width: 1200px; margin: 0 auto; background: var(--face); border: 3px solid; border-color: var(--hi) var(--ink) var(--ink) var(--hi); box-shadow: 2px 2px 0 var(--ink); }
+  .title-bar { background: linear-gradient(to right, var(--title-a), var(--title-b)); color: #fff; padding: 4px 6px; font-weight: bold; font-size: 14px; overflow-wrap: anywhere; display: flex; justify-content: space-between; gap: 8px; }
+  .title-bar .controls span { display: inline-block; width: 18px; height: 16px; background: var(--face); color: var(--ink); border: 2px solid; border-color: var(--hi) var(--ink) var(--ink) var(--hi); font-size: 11px; line-height: 11px; text-align: center; }
+  .content { background: var(--paper); padding: 20px; }
+  .header { background: #000; color: var(--term); font-family: "VT323", monospace; text-align: center; padding: 18px; border: 2px solid var(--ink); margin-bottom: 16px; }
+  .header h1 { font-size: 34px; letter-spacing: 2px; font-weight: normal; }
+  .header p { font-size: 18px; }
+  .meta { background: var(--note); border: 2px solid var(--ink); padding: 10px; margin-bottom: 16px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  h2 { font-size: 14px; margin: 22px 0 8px; letter-spacing: 1px; }
+  .panel { min-width: 0; background: var(--face); border: 3px solid; border-color: var(--hi) var(--ink) var(--ink) var(--hi); }
+  .panel > .bar { background: linear-gradient(to right, var(--title-a), var(--title-b)); color: #fff; padding: 3px 6px; font-size: 12px; font-weight: bold; }
+  .inset { background: var(--paper); border: 2px inset var(--shadow); margin: 4px; padding: 8px; font-size: 12px; }
+  .brief li { margin-left: 18px; padding: 2px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .img { aspect-ratio: 1; background: #000; border: 2px solid var(--ink); margin-bottom: 8px; display: flex; overflow: hidden; }
+  .img img { width: 100%; height: 100%; object-fit: cover; }
+  .img .swatches { display: flex; width: 100%; }
+  .img .swatches div { flex: 1; }
+  .row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dotted var(--shadow); }
+  .row:last-child { border-bottom: none; }
+  .label { font-weight: bold; color: var(--title-a); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 4px 0; }
+  .chip { width: 28px; height: 28px; border: 2px solid var(--ink); }
+  .badge { display: inline-block; color: #fff; padding: 1px 6px; font-size: 10px; font-weight: bold; text-transform: uppercase; }
+  {% for st in ["emerging", "rising", "core", "stable", "declining", "tracking"] %}.badge.{{ st }} { background: var(--{{ st }}); }
+  {% endfor %}
+  .pieces li { list-style: none; padding: 2px 0; }
+  .prompt { font-size: 10px; color: #333; margin-top: 6px; }
+  .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 3px 4px; border-bottom: 1px dotted var(--shadow); white-space: nowrap; }
+  th { color: var(--title-a); font-size: 11px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .dot { display: inline-block; width: 10px; height: 10px; border: 1px solid var(--ink); margin-right: 4px; vertical-align: middle; }
+  .spark { color: var(--title-a); vertical-align: middle; }
+  .status-bar { border-top: 2px solid var(--shadow); padding: 4px 8px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; font-size: 12px; }
+  .status-bar span { overflow-wrap: anywhere; border: 2px solid; border-color: var(--shadow) var(--hi) var(--hi) var(--shadow); padding: 1px 8px; }
+  .empty { padding: 12px; color: #444; }
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .content { padding: 12px; }
+    .header h1 { font-size: 26px; }
+    .grid, .tables { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="window">
+  <div class="title-bar"><span>TrendPredict.exe - [Fashion Trend Tracker]</span><span class="controls" aria-hidden="true"><span>_</span> <span>&#9633;</span> <span>x</span></span></div>
+  <div class="content">
+    <div class="header">
+      <h1>TRENDPREDICT v2</h1>
+      <p>&gt;&gt; Community fashion signal, scored weekly &lt;&lt;</p>
+    </div>
+
+    <div class="meta">
+      <span><strong>As of:</strong> {{ as_of.strftime("%Y-%m-%d %H:%M") }} UTC</span>
+      <span><strong>Window:</strong> last {{ s.window_days }} days vs prior {{ s.baseline_days }}</span>
+      <span><strong>Posts analyzed:</strong> {{ "{:,}".format(s.corpus.recent_posts) }} recent / {{ "{:,}".format(s.corpus.baseline_posts) }} baseline</span>
+      <span><strong>Sources:</strong> {{ s.corpus.sources|length }}</span>
+    </div>
+
+    {% if brief %}
+    <div class="panel">
+      <div class="bar">TREND_BRIEF.txt</div>
+      <div class="inset"><ul class="brief">{% for line in brief %}<li>{{ line }}</li>{% endfor %}</ul></div>
+    </div>
+    {% endif %}
+
+    <h2>OUTFIT CONCEPTS</h2>
+    {% if s.outfits %}
+    <div class="grid">
+      {% for o in s.outfits %}
+      <div class="panel">
+        <div class="bar">OUTFIT_{{ "%02d"|format(loop.index) }}.exe - {{ o.hero.item|upper }}</div>
+        <div class="inset">
+          <div class="img">
+            {% if o.image %}<img src="{{ o.image }}" alt="Outfit concept: {{ o.hero.label }}" loading="lazy">
+            {% else %}<div class="swatches" role="img" aria-label="Palette: {{ o.palette|map(attribute='name')|join(', ') }}">{% for c in o.palette %}<div style="background: {{ c.hex }}"></div>{% endfor %}</div>{% endif %}
+          </div>
+          <div class="row"><span class="label">HERO</span><span>{{ o.hero.label }}</span></div>
+          <div class="row"><span class="label">STATUS</span><span><span class="badge {{ o.hero_status }}">{{ o.hero_status }}</span></span></div>
+          <div class="row"><span class="label">MENTIONS</span><span>{{ o.hero_mentions }} posts{% if o.hero_growth is not none %}, {{ o.hero_growth|growth }} vs base{% endif %}</span></div>
+          {% if o.aesthetic %}<div class="row"><span class="label">DIRECTION</span><span>{{ o.aesthetic }}</span></div>{% endif %}
+          <div class="row"><span class="label">PALETTE</span><span class="chips">{% for c in o.palette %}<span class="chip" style="background: {{ c.hex }}" title="{{ c.name }}"></span>{% endfor %}</span></div>
+          <ul class="pieces">{% for p in o.supporting %}<li>+ {{ p.label }}</li>{% endfor %}</ul>
+          <p class="prompt">{{ o.rationale }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="panel"><div class="inset empty">No item has enough mentions yet to anchor an outfit.</div></div>
+    {% endif %}
+
+    <h2>TREND SCORES</h2>
+    <div class="tables">
+      {% for title, rows, cat in tables %}
+      <div class="panel">
+        <div class="bar">{{ title }}.dat</div>
+        <div class="inset scroll">
+          {% if rows %}
+          <table>
+            <thead><tr><th>#</th><th>TERM</th><th>STATUS</th><th class="num">POSTS</th><th class="num">SHARE</th><th class="num">VS BASE</th><th>8 WK</th></tr></thead>
+            <tbody>
+            {% for t in rows %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{% if cat == "color" %}<span class="dot" style="background: {{ color_hex(t.term) }}"></span>{% endif %}{{ t.term }}</td>
+                <td><span class="badge {{ t.status }}">{{ t.status }}</span></td>
+                <td class="num">{{ t.recent }}</td>
+                <td class="num">{{ "%.1f"|format(t.recent_share * 100) }}%</td>
+                <td class="num">{{ t.growth|growth }}</td>
+                <td>{{ sparkline(t.weekly_share)|safe }}</td>
+              </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+          {% else %}<div class="empty">No terms above the mention threshold.</div>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2>SOURCES</h2>
+    <div class="panel"><div class="inset">
+      {% for src, n in s.corpus.sources.items() %}<div class="row"><span>{{ src }}</span><span>{{ "{:,}".format(n) }} posts</span></div>{% else %}<div class="empty">No posts in the recent window.</div>{% endfor %}
+    </div></div>
+  </div>
+  <div class="status-bar">
+    <span>Ready</span>
+    <span>{{ s.outfits|length }} outfits</span>
+    <span>Status key: emerging = 2x+ share from a small base; rising = +25%; declining = -20%</span>
+  </div>
+</div>
+</body>
+</html>

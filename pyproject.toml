@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trendpredict"
+version = "0.2.0"
+description = "Fashion trend tracking, scoring and outfit concept generation from community fashion posts."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "SQLAlchemy>=2.0",
+    "Jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+trendpredict = "trendpredict.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["trendpredict*"]
+
+[tool.setuptools.package-data]
+trendpredict = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
