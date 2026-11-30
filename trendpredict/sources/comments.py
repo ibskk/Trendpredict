@@ -30,17 +30,35 @@ def _reddit_url(sub: str) -> str:
     return f"https://www.reddit.com/r/{sub}/new.json?limit=25&raw_json=1"
 
 
-def _mastodon_lines(payload) -> list[str]:
-    lines = []
+def _mastodon_posts(payload) -> list[tuple[str, str]]:
+    posts = []
     if not isinstance(payload, list):
-        return lines
+        return posts
     for status in payload:
         if not isinstance(status, dict) or status.get("sensitive"):
             continue
         text = strip_html(str(status.get("content") or ""))
         if text:
+            posts.append((str(status.get("id") or ""), text))
+    return posts
+
+
+def dedupe_posts(batches: list[list[tuple[str, str]]]) -> list[str]:
+    """Drop a post that appears in more than one tag timeline."""
+    seen: set[str] = set()
+    lines: list[str] = []
+    for batch in batches:
+        for post_id, text in batch:
+            key = f"id:{post_id}" if post_id else f"text:{text}"
+            if key in seen:
+                continue
+            seen.add(key)
             lines.append(text)
     return lines
+
+
+def _mastodon_lines(payload) -> list[str]:
+    return [text for _post_id, text in _mastodon_posts(payload)]
 
 
 def _term_hits(line: str) -> int:
@@ -68,15 +86,15 @@ def collect(offline: bool = False) -> dict:
         return _from_sample(None)
     lines: list[str] = []
     errors: list[str] = []
-    mastodon_posts = 0
     reddit_posts = 0
+    mastodon_batches: list[list[tuple[str, str]]] = []
     for tag in MASTODON_TAGS:
         try:
-            batch = _mastodon_lines(fetch_json(_mastodon_url(tag), timeout=20))
-            mastodon_posts += len(batch)
-            lines.extend(batch)
+            mastodon_batches.append(_mastodon_posts(fetch_json(_mastodon_url(tag), timeout=20)))
         except FetchError as exc:
             errors.append(str(exc))
+    lines.extend(dedupe_posts(mastodon_batches))
+    mastodon_posts = len(lines)
     for sub in REDDIT_SUBS:
         try:
             batch = _reddit_lines(fetch_json(_reddit_url(sub), timeout=15))

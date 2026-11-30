@@ -116,13 +116,8 @@ def count_terms(text: str) -> dict[str, dict[str, int]]:
         grouped[group][term] = grouped[group].get(term, 0) + 1
 
     for phrase, group in _PHRASES:
-        start = 0
-        while True:
-            found = haystack.find(phrase, start)
-            if found < 0:
-                break
-            _add(phrase, group, found, found + len(phrase))
-            start = found + len(phrase)
+        for match in re.finditer(rf"\b{re.escape(phrase)}\b", haystack):
+            _add(phrase, group, match.start(), match.end())
 
     for term, group, pattern in _TOKENS:
         for match in re.finditer(rf"\b(?:{pattern})\b", haystack):

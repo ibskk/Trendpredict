@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T03:45:04+00:00",
+  "generated_at": "2026-11-30T04:04:54+00:00",
   "disclaimer": "Observations from public sources, ranked by the kind of evidence behind each signal. Sample rows are fixtures used when a feed is blocked or a key is unset. This file does not contain a prediction accuracy.",
   "signals": [
     {
@@ -114,7 +114,7 @@
       },
       "note": "Proven in the literature for style popularity when a vision model is trained on catalog or street photos (Fashion Forward, GeoStyle). This reading only counts words in public image titles. It does not score future popularity.",
       "error": null,
-      "fetched_at": "2026-11-30T03:44:58+00:00"
+      "fetched_at": "2026-11-30T04:04:50+00:00"
     },
     {
       "id": "weather_category_timing",
@@ -135,7 +135,7 @@
       },
       "note": "Proven for seasonal category timing: weather predicts coat and knit search versus lighter clothes. This row is the temperature in one city. It does not estimate search volume or sales.",
       "error": null,
-      "fetched_at": "2026-11-30T03:44:58+00:00"
+      "fetched_at": "2026-11-30T04:04:50+00:00"
     },
     {
       "id": "fiber_and_farmer",
@@ -185,7 +185,7 @@
       },
       "note": "Proven for cotton cost and mill substitution toward polyester or rayon when cotton is expensive or slow (USDA FAS). Not a forecast of cut or color. Flax shocks hit price before they hit clothes, because yarn pipelines hold older fiber. Silk is about 0.1 percent of world fiber and cannot move mass apparel.",
       "error": null,
-      "fetched_at": "2026-11-30T03:44:59+00:00"
+      "fetched_at": "2026-11-30T04:04:50+00:00"
     },
     {
       "id": "labor_and_country",
@@ -267,7 +267,7 @@
       },
       "note": "Trade bans and factory disasters have been shown to move sourcing country, compliance cost, and lead time (UFLPA surveys, Rana Plaza studies). They have not been shown to move silhouette. This reading is the public context those papers use: freshwater per person, manufacturing share, and policy words in fashion headlines. It is not a risk score.",
       "error": null,
-      "fetched_at": "2026-11-30T03:45:01+00:00"
+      "fetched_at": "2026-11-30T04:04:51+00:00"
     },
     {
       "id": "community_language",
@@ -319,7 +319,7 @@
       },
       "note": "Plausible, and the published sign is mixed. One retailer study found a 15-day gap between Facebook posts and clothing sales, with social posts associated with lower sales in that sample. Image models beat text when both exist. A term count is not a unit forecast.",
       "error": "HTTP 403: https://www.reddit.com/r/femalefashionadvice/new.json?limit=25&raw_json=1; HTTP 403: https://www.reddit.com/r/malefashionadvice/new.json?limit=25&raw_json=1; HTTP 403: https://www.reddit.com/r/streetwear/new.json?limit=25&raw_json=1",
-      "fetched_at": "2026-11-30T03:45:03+00:00"
+      "fetched_at": "2026-11-30T04:04:53+00:00"
     },
     {
       "id": "fashion_websites",
@@ -486,12 +486,11 @@
             "knit": 2,
             "suit": 1,
             "boot": 4,
-            "bag": 1,
-            "denim": 1
+            "bag": 1
           },
           "fiber": {
             "cotton": 1,
-            "leather": 7,
+            "leather": 4,
             "wool": 1,
             "cashmere": 1
           },
@@ -510,7 +509,7 @@
       },
       "note": "Product photos plus search interest have been shown to improve new-item sales forecasts (VISUELLE). These feeds are editorial. They describe the season the industry is already publishing, so treat them as a vocabulary census, not as that sales model.",
       "error": null,
-      "fetched_at": "2026-11-30T03:45:03+00:00"
+      "fetched_at": "2026-11-30T04:04:53+00:00"
     },
     {
       "id": "apparel_and_luxury_markets",
@@ -633,7 +632,7 @@
       },
       "note": "Plausible only as a coincident stress light. Cheraghali and coauthors found brand search predicts luxury stock returns, which is the reverse direction. M\u00fcller and Bleeker found macro and market series too noisy for short-term luxury revenue forecasts. A return is not a silhouette.",
       "error": null,
-      "fetched_at": "2026-11-30T03:45:04+00:00"
+      "fetched_at": "2026-11-30T04:04:54+00:00"
     }
   ],
   "hypotheses": [
@@ -651,7 +650,7 @@
       ],
       "aesthetics": [],
       "status": "named in this run's public text",
-      "basis": "Count of a fixed word list across image titles, community posts, and editorial headlines in this run. Not a sales forecast."
+      "basis": "Count of a fixed word list across image titles, community posts, and editorial headlines plus article summaries in this run. Not a sales forecast."
     },
     {
       "hero_piece": "shirt",
@@ -667,7 +666,7 @@
       ],
       "aesthetics": [],
       "status": "named in this run's public text",
-      "basis": "Count of a fixed word list across image titles, community posts, and editorial headlines in this run. Not a sales forecast."
+      "basis": "Count of a fixed word list across image titles, community posts, and editorial headlines plus article summaries in this run. Not a sales forecast."
     },
     {
       "hero_piece": "boot",
@@ -683,7 +682,7 @@
       ],
       "aesthetics": [],
       "status": "named in this run's public text",
-      "basis": "Count of a fixed word list across image titles, community posts, and editorial headlines in this run. Not a sales forecast."
+      "basis": "Count of a fixed word list across image titles, community posts, and editorial headlines plus article summaries in this run. Not a sales forecast."
     }
   ],
   "not_used": [

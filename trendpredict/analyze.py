@@ -107,7 +107,7 @@ def build_hypotheses(signals: list[dict]) -> list[dict]:
                 "status": "named in this run's public text",
                 "basis": (
                     "Count of a fixed word list across image titles, community posts, "
-                    "and editorial headlines in this run. Not a sales forecast."
+                    "and editorial headlines plus article summaries in this run. Not a sales forecast."
                 ),
             }
         )

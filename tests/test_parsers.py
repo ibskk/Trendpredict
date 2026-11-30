@@ -1,4 +1,4 @@
-from trendpredict.sources.comments import _mastodon_lines, _reddit_lines
+from trendpredict.sources.comments import _mastodon_lines, _reddit_lines, dedupe_posts
 from trendpredict.sources.countries import parse_world_bank
 from trendpredict.sources.fibers import parse_fred, parse_nass
 from trendpredict.sources.markets import parse_chart
@@ -84,6 +84,13 @@ def test_comment_parsers_skip_sensitive_and_removed():
         ]
     )
     assert lines == ["A wool coat"]
+    unique = dedupe_posts(
+        [
+            [("1", "wool coat"), ("2", "linen dress")],
+            [("1", "wool coat"), ("3", "silk skirt")],
+        ]
+    )
+    assert unique == ["wool coat", "linen dress", "silk skirt"]
     reddit = _reddit_lines(
         {
             "data": {

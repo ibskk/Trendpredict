@@ -22,6 +22,15 @@ def test_term_counts_use_word_boundaries_and_phrases():
     assert count_terms("see https://example.com/leather-jacket-photo") == {}
 
 
+def test_phrases_require_word_boundaries():
+    assert "wide leg" not in count_terms("worldwide leg injury").get("garment", {})
+    assert "old money" not in count_terms("gold money").get("aesthetic", {})
+    counted = count_terms("wide leg trousers and quiet luxury, not gold money")
+    assert counted["garment"]["wide leg"] == 1
+    assert counted["aesthetic"]["quiet luxury"] == 1
+    assert "old money" not in counted.get("aesthetic", {})
+
+
 def test_redact_strips_keys_from_errors():
     secret = "super-secret-value"
     url = f"https://api.example.test/series?api_key={secret}&file_type=json"
@@ -46,6 +55,7 @@ def test_offline_report_has_every_class_and_no_accuracy():
     assert all(signal["evidence"] in {"proven", "plausible"} for signal in report["signals"])
     heroes = [item["hero_piece"] for item in report["hypotheses"]]
     assert heroes[0] == "jacket"
+    assert "article summaries" in report["hypotheses"][0]["basis"]
     assert "illustrative" in json.dumps(report).lower()
 
 
