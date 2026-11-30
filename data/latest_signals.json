@@ -1,0 +1,716 @@
+{
+  "generated_at": "2026-11-30T03:45:04+00:00",
+  "disclaimer": "Observations from public sources, ranked by the kind of evidence behind each signal. Sample rows are fixtures used when a feed is blocked or a key is unset. This file does not contain a prediction accuracy.",
+  "signals": [
+    {
+      "id": "social_and_runway_images",
+      "signal_class": "images",
+      "evidence": "proven",
+      "predicts": "Which garment words are attached to public fashion images right now. Papers forecast style popularity from pixels. This run does not.",
+      "lead_time": "About six months in GeoStyle's weekly model, and about a year in Fashion Forward. A caption count has no lead by itself.",
+      "source_name": "Wikimedia Commons file search",
+      "source_url": "https://commons.wikimedia.org/w/api.php",
+      "mode": "live",
+      "reading": {
+        "image_count": 24,
+        "images": [
+          {
+            "title": "2015 Chinese New Year Fashion Show, Sudirman Street, Yogyakarta, 2015-02-15 02.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/2015_Chinese_New_Year_Fashion_Show%2C_Sudirman_Street%2C_Yogyakarta%2C_2015-02-15_02.jpg/500px-2015_Chinese_New_Year_Fashion_Show%2C_Sudirman_Street%2C_Yogyakarta%2C_2015-02-15_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:2015_Chinese_New_Year_Fashion_Show,_Sudirman_Street,_Yogyakarta,_2015-02-15_02.jpg"
+          },
+          {
+            "title": "Fashion Show at Den Brna 2022 185256.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Fashion_Show_at_Den_Brna_2022_185256.jpg/500px-Fashion_Show_at_Den_Brna_2022_185256.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Fashion_Show_at_Den_Brna_2022_185256.jpg"
+          },
+          {
+            "title": "Fashion Show at Den Brna 2022 193749.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Fashion_Show_at_Den_Brna_2022_193749.jpg/500px-Fashion_Show_at_Den_Brna_2022_193749.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Fashion_Show_at_Den_Brna_2022_193749.jpg"
+          },
+          {
+            "title": "Fashion Show at Den Brna 2022 194338.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Fashion_Show_at_Den_Brna_2022_194338.jpg/500px-Fashion_Show_at_Den_Brna_2022_194338.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Fashion_Show_at_Den_Brna_2022_194338.jpg"
+          },
+          {
+            "title": "Fashion Show at Den Brna 2022 194711.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Fashion_Show_at_Den_Brna_2022_194711.jpg/500px-Fashion_Show_at_Den_Brna_2022_194711.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Fashion_Show_at_Den_Brna_2022_194711.jpg"
+          },
+          {
+            "title": "Fashion Show at Den Brna 2022 194724.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Fashion_Show_at_Den_Brna_2022_194724.jpg/500px-Fashion_Show_at_Den_Brna_2022_194724.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Fashion_Show_at_Den_Brna_2022_194724.jpg"
+          },
+          {
+            "title": "Fashion Show at Den Brna 2022 194918.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Fashion_Show_at_Den_Brna_2022_194918.jpg/500px-Fashion_Show_at_Den_Brna_2022_194918.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Fashion_Show_at_Den_Brna_2022_194918.jpg"
+          },
+          {
+            "title": "Fashion Shows.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Fashion_Shows.jpg/500px-Fashion_Shows.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Fashion_Shows.jpg"
+          },
+          {
+            "title": "Fashion model Lindsay Timberlake wearing designer Manuel Cuevas, Western Roundup Fashion Show (2016).png",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Fashion_model_Lindsay_Timberlake_wearing_designer_Manuel_Cuevas%2C_Western_Roundup_Fashion_Show_%282016%29.png/500px-Fashion_model_Lindsay_Timberlake_wearing_designer_Manuel_Cuevas%2C_Western_Roundup_Fashion_Show_%282016%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Fashion_model_Lindsay_Timberlake_wearing_designer_Manuel_Cuevas,_Western_Roundup_Fashion_Show_(2016).png"
+          },
+          {
+            "title": "Fashion show in Japan 1953.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Fashion_show_in_Japan_1953.jpg/500px-Fashion_show_in_Japan_1953.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Fashion_show_in_Japan_1953.jpg"
+          },
+          {
+            "title": "Model wearing Monique Lhuillier, Nashville Symphony Fashion Show (2013).jpg",
+            "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Model_wearing_Monique_Lhuillier%2C_Nashville_Symphony_Fashion_Show_%282013%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Model_wearing_Monique_Lhuillier,_Nashville_Symphony_Fashion_Show_(2013).jpg"
+          },
+          {
+            "title": "Wikimania-2023-fashion-show-nanour-oby.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Wikimania-2023-fashion-show-nanour-oby.jpg/500px-Wikimania-2023-fashion-show-nanour-oby.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Wikimania-2023-fashion-show-nanour-oby.jpg"
+          },
+          {
+            "title": "A American student and street style from Pull & Bear.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/A_American_student_and_street_style_from_Pull_%26_Bear.jpg/500px-A_American_student_and_street_style_from_Pull_%26_Bear.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:A_American_student_and_street_style_from_Pull_%26_Bear.jpg"
+          },
+          {
+            "title": "A speical student fashion style.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/A_speical_student_fashion_style.jpg/500px-A_speical_student_fashion_style.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:A_speical_student_fashion_style.jpg"
+          },
+          {
+            "title": "Blogger Alan Cari\u00f1o attending Par\u00eds Fashion Week..jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Blogger_Alan_Cari%C3%B1o_attending_Par%C3%ADs_Fashion_Week..jpg/500px-Blogger_Alan_Cari%C3%B1o_attending_Par%C3%ADs_Fashion_Week..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Blogger_Alan_Cari%C3%B1o_attending_Par%C3%ADs_Fashion_Week..jpg"
+          },
+          {
+            "title": "Sport-Fashion-Show (10584498974).jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Sport-Fashion-Show_%2810584498974%29.jpg/500px-Sport-Fashion-Show_%2810584498974%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Sport-Fashion-Show_(10584498974).jpg"
+          },
+          {
+            "title": "Street Style at London Fashion Week 01.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Street_Style_at_London_Fashion_Week_01.jpg/500px-Street_Style_at_London_Fashion_Week_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Street_Style_at_London_Fashion_Week_01.jpg"
+          },
+          {
+            "title": "Street Style at London Fashion Week 02.jpg",
+            "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Street_Style_at_London_Fashion_Week_02.jpg/500px-Street_Style_at_London_Fashion_Week_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Street_Style_at_London_Fashion_Week_02.jpg"
+          }
+        ],
+        "term_counts": {},
+        "queries": [
+          "runway fashion clothing",
+          "street style fashion"
+        ],
+        "title_note": "File titles in this batch did not include the garment word list. The thumbnails are still public fashion images."
+      },
+      "note": "Proven in the literature for style popularity when a vision model is trained on catalog or street photos (Fashion Forward, GeoStyle). This reading only counts words in public image titles. It does not score future popularity.",
+      "error": null,
+      "fetched_at": "2026-11-30T03:44:58+00:00"
+    },
+    {
+      "id": "weather_category_timing",
+      "signal_class": "weather",
+      "evidence": "proven",
+      "predicts": "Whether this city is in a cold or warm window associated with outerwear versus lighter clothes.",
+      "lead_time": "Days to about two weeks, which is the weather forecast horizon, plus the seasonal cycle.",
+      "source_name": "Open-Meteo archive and forecast for New York",
+      "source_url": "https://open-meteo.com/",
+      "mode": "live",
+      "reading": {
+        "city": "New York",
+        "recent_days": 7,
+        "recent_mean_max_c": 11.9,
+        "forecast_days": 7,
+        "forecast_mean_max_c": 11.6,
+        "sentence": "The next week is mild in this city. Seasonal category timing is mixed, and this is not a style call."
+      },
+      "note": "Proven for seasonal category timing: weather predicts coat and knit search versus lighter clothes. This row is the temperature in one city. It does not estimate search volume or sales.",
+      "error": null,
+      "fetched_at": "2026-11-30T03:44:58+00:00"
+    },
+    {
+      "id": "fiber_and_farmer",
+      "signal_class": "fibers",
+      "evidence": "proven",
+      "predicts": "Cost and substitution pressure on cotton, plus whether a U.S. production series is available. Not which garment shape wins.",
+      "lead_time": "A buying season to a crop year for cotton. Flax volume is buffered about one season by existing yarn.",
+      "source_name": "ICE cotton futures, with optional FRED PCOTTINDUSDM and USDA NASS",
+      "source_url": "https://fred.stlouisfed.org/series/PCOTTINDUSDM",
+      "mode": "live",
+      "reading": {
+        "illustrative": false,
+        "cotton_futures": {
+          "symbol": "CT=F",
+          "label": "ICE cotton futures",
+          "currency": "USX",
+          "price": 84.69,
+          "change_pct": 6.46,
+          "sessions": 127
+        },
+        "fred_cotton": null,
+        "nass_production": [],
+        "specialty_fibers": [
+          {
+            "fiber": "wool",
+            "grade": "plausible",
+            "detail": "No free daily price was queried for this fiber. Apparel wool is about 1 percent of world fiber and has been losing suiting demand for years."
+          },
+          {
+            "fiber": "silk",
+            "grade": "plausible",
+            "detail": "No free daily price was queried for this fiber. Silk is about 0.1 percent of world fiber. A price move stays inside luxury and specialist cloth."
+          },
+          {
+            "fiber": "linen",
+            "grade": "plausible",
+            "detail": "No free daily price was queried for this fiber. European flax shocks show up in price before the clothes, because the next season is often already spun."
+          },
+          {
+            "fiber": "hemp",
+            "grade": "plausible",
+            "detail": "No free daily price was queried for this fiber. Hemp uses less water than cotton. Acreage has not been shown to forecast which garments sell."
+          }
+        ],
+        "fred_cotton_status": "FRED_API_KEY is not set. Monthly IMF cotton price was skipped.",
+        "nass_status": "NASS_API_KEY is not set. U.S. cotton, wool, and hemp production was skipped."
+      },
+      "note": "Proven for cotton cost and mill substitution toward polyester or rayon when cotton is expensive or slow (USDA FAS). Not a forecast of cut or color. Flax shocks hit price before they hit clothes, because yarn pipelines hold older fiber. Silk is about 0.1 percent of world fiber and cannot move mass apparel.",
+      "error": null,
+      "fetched_at": "2026-11-30T03:44:59+00:00"
+    },
+    {
+      "id": "labor_and_country",
+      "signal_class": "countries",
+      "evidence": "plausible",
+      "predicts": "Sourcing and fiber-stress context: dry growing countries, manufacturing share, and policy words in current fashion coverage. Not a look.",
+      "lead_time": "Shipment risk can be immediate after a ban. Order-book shifts take one to several seasons. Wage and audit effects take months to years.",
+      "source_name": "World Bank indicators and fashion RSS policy words",
+      "source_url": "https://api.worldbank.org/v2/country/BGD/indicator/ER.H2O.INTR.PC?format=json&mrnev=1",
+      "mode": "live",
+      "reading": {
+        "water_m3_per_person": [
+          {
+            "iso3": "BGD",
+            "country": "Bangladesh",
+            "year": "2022",
+            "value": 619.89
+          },
+          {
+            "iso3": "IND",
+            "country": "India",
+            "year": "2022",
+            "value": 1014.44
+          },
+          {
+            "iso3": "PAK",
+            "country": "Pakistan",
+            "year": "2022",
+            "value": 225.69
+          },
+          {
+            "iso3": "CHN",
+            "country": "China",
+            "year": "2022",
+            "value": 1991.89
+          },
+          {
+            "iso3": "VNM",
+            "country": "Viet Nam",
+            "year": "2022",
+            "value": 3605.71
+          },
+          {
+            "iso3": "KHM",
+            "country": "Cambodia",
+            "year": "2022",
+            "value": 7010.93
+          }
+        ],
+        "water_indicator": "ER.H2O.INTR.PC",
+        "manufacturing_value_added_pct_gdp": [
+          {
+            "iso3": "BGD",
+            "country": "Bangladesh",
+            "year": "2025",
+            "value": 22.44
+          },
+          {
+            "iso3": "VNM",
+            "country": "Viet Nam",
+            "year": "2025",
+            "value": 24.53
+          },
+          {
+            "iso3": "CHN",
+            "country": "China",
+            "year": "2025",
+            "value": 24.73
+          },
+          {
+            "iso3": "KHM",
+            "country": "Cambodia",
+            "year": "2025",
+            "value": 29.02
+          }
+        ],
+        "manufacturing_indicator": "NV.IND.MANF.ZS",
+        "policy_term_counts": {}
+      },
+      "note": "Trade bans and factory disasters have been shown to move sourcing country, compliance cost, and lead time (UFLPA surveys, Rana Plaza studies). They have not been shown to move silhouette. This reading is the public context those papers use: freshwater per person, manufacturing share, and policy words in fashion headlines. It is not a risk score.",
+      "error": null,
+      "fetched_at": "2026-11-30T03:45:01+00:00"
+    },
+    {
+      "id": "community_language",
+      "signal_class": "comments",
+      "evidence": "plausible",
+      "predicts": "Names people are using for clothes and aesthetics. Not units sold.",
+      "lead_time": "About 15 days in one retailer study. Longer lags for named aesthetics are anecdotal.",
+      "source_name": "Mastodon public tag timelines and Reddit public JSON",
+      "source_url": "https://mastodon.social/api/v1/timelines/tag/fashion",
+      "mode": "live",
+      "reading": {
+        "post_count": 57,
+        "mastodon_posts": 57,
+        "reddit_posts": 0,
+        "term_counts": {
+          "color": {
+            "navy": 4,
+            "black": 2,
+            "grey": 1,
+            "green": 1,
+            "red": 2
+          },
+          "garment": {
+            "denim": 2,
+            "pant": 4,
+            "hoodie": 13,
+            "shirt": 9,
+            "boot": 4,
+            "bag": 2,
+            "sweater": 1,
+            "suit": 1,
+            "jacket": 1
+          },
+          "fiber": {
+            "cotton": 5,
+            "polyester": 3,
+            "silk": 2,
+            "leather": 6
+          }
+        },
+        "excerpts": [
+          "Sustainable tees, aimed at EU brands: Every sustainable t shirt manufacturer claims green, but few show the paperwork. Organic t shirt manufacturers owe you GOTS transaction certif",
+          "Why choose real leather? From bags and boots to gloves and laptop sleeves, genuine leather offers durability, craftsmanship and timeless style. But is it really the better choice t",
+          "\ud83d\udc5c Why choose real leather? From bags and boots to gloves and laptop sleeves, genuine leather offers durability, craftsmanship and timeless style. But is it really the better choice",
+          "Just dropped our new All-Over Print Cotton Hoodie featuring full-body alien artwork. Cozy, indie, and printed on demand. https:// inkedaliendrip.myshopify.com/p roducts/inked-alien",
+          "Bold Mystical Eye and Red Thorn Wreath College Hoodie Casual Wear https:// fluxriot.com/products/mystical -eye-and-red-thorn-wreath-college-hoodie # Clothing # Fashion # Style # Ou",
+          "The Inked Alien Glow Stars zip-up is live for $45.99. Grab it during our Black Friday sale for 20% off using code SLIME20 through Nov 30. https:// inkedaliendrip.myshopify.com/p ro"
+        ]
+      },
+      "note": "Plausible, and the published sign is mixed. One retailer study found a 15-day gap between Facebook posts and clothing sales, with social posts associated with lower sales in that sample. Image models beat text when both exist. A term count is not a unit forecast.",
+      "error": "HTTP 403: https://www.reddit.com/r/femalefashionadvice/new.json?limit=25&raw_json=1; HTTP 403: https://www.reddit.com/r/malefashionadvice/new.json?limit=25&raw_json=1; HTTP 403: https://www.reddit.com/r/streetwear/new.json?limit=25&raw_json=1",
+      "fetched_at": "2026-11-30T03:45:03+00:00"
+    },
+    {
+      "id": "fashion_websites",
+      "signal_class": "websites",
+      "evidence": "plausible",
+      "predicts": "The vocabulary of the current published season. Item-level sales need the product page itself, which these feeds are not.",
+      "lead_time": "Near zero for a headline about a show that already happened. Weeks to a season for true product-level models.",
+      "source_name": "Guardian, Vogue, WWD, and Hypebeast RSS",
+      "source_url": "https://www.theguardian.com/fashion/rss",
+      "mode": "live",
+      "reading": {
+        "story_count": 55,
+        "stories": [
+          {
+            "source": "The Guardian fashion",
+            "title": "\u2018Not really the thing to take a victory lap in\u2019: the meaning of Jensen Huang\u2019s new jacket",
+            "link": "https://www.theguardian.com/fashion/2026/nov/26/soft-power-what-jensen-huangs-switch-from-leather-to-cotton-says-about-his-new-image",
+            "summary": "Nvidia\u2019s boss has returned in a new uniform. But what does swapping leather for cotton say about power and leadership? \u2022 Don\u2019t get Fashion Statement delivered to your inbox? Sign up here It\u2019s been a big week for the stock market and the leather jacket-wearing community. Nvidia fo"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "Veruschka, one of the world\u2019s first supermodels \u2013 a life in pictures",
+            "link": "https://www.theguardian.com/fashion/gallery/2026/nov/26/veruschka-death-worlds-first-supermodel-a-life-in-pictures",
+            "summary": "The German supermodel and Blow-Up actor, born Vera Gottliebe Anna Gr\u00e4fin von Lehndorff-Steinort, has died aged 87. She was a favourite of photographers including Richard Avedon, David Bailey and Helmut Newton and appeared on the cover of American Vogue 13 times. At her peak she e"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "They\u2019re bringing sexy back \u2013 but this time it\u2019s classy | Jess Cartner-Morley",
+            "link": "https://www.theguardian.com/fashion/2026/nov/25/jess-cartner-morley-on-fashion-sexy-is-back",
+            "summary": "From a V-neck sweater worn back-to-front to a perfectly framed collarbone \u2013 here\u2019s the secret to low-stakes sex appeal I\u2019m not sure when it started being not chic to want to look sexy, but it\u2019s definitely a thing and it bothers me as it doesn\u2019t feel truthful to the human experien"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "Children of the revolution: how the north of England is defining modern men\u2019s fashion",
+            "link": "https://www.theguardian.com/fashion/2026/nov/24/children-of-the-revolution-how-the-north-of-england-is-defining-modern-mens-fashion",
+            "summary": "Once the historic centre of the textile industry, the north is now home to a host of a provenance-driven labels. But is there a specific northern menswear look? And what does it all mean for the mad-fer-it stereotypes? In 2026, clothing has proved more important to Andy Burnham\u2019s"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "Dress for the dancefloor \u2013 and go big on jewellery: 51 ways to look fabulous this party season",
+            "link": "https://www.theguardian.com/thefilter/2026/nov/22/best-christmas-party-outfit-ideas",
+            "summary": "Whether it\u2019s styling tricks that cost nothing or chic festive finds, our fashion expert takes the stress out of getting ready \u2022 The best women\u2019s coats Oh look, how lovely \u2013 a party invitation. That\u2019s nice of them, isn\u2019t it? How exciting. Haven\u2019t seen the whatsits since, ooh, last"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "A textural moment: why the fashion world is falling in love with opera coats",
+            "link": "https://www.theguardian.com/fashion/2026/nov/20/fashion-world-singing-opera-coats-trend",
+            "summary": "From Jennifer Lawrence to Kate Moss, the fuzz-trimmed garments are proving popular with celebrities, while others are DIY-ing their way into the trend While puffer jackets have dominated winter wardrobes for years, this winter an alternative is emerging: the fuzz-trimmed opera co"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "Brioche armchairs, butter sculptures and edible chandeliers: meet the new food artists",
+            "link": "https://www.theguardian.com/food/2026/nov/23/brioche-armchairs-butter-sculptures-and-edible-chandeliers-meet-the-new-food-artists",
+            "summary": "Culinary artists are turning fashion shows and design fairs into a feast for the eyes A pretty Venetian chandelier featuring delicate pink flowers and cascading blue leaves hangs from a ceiling. A hazy, warm light radiates from its tulip bulbs. Suddenly, a woman reaches up and sn"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "Branding it like Beckham: how Jude Bellingham is future-proofing his fame",
+            "link": "https://www.theguardian.com/football/2026/nov/13/jude-bellingham-branding-it-like-beckham",
+            "summary": "From Calvin Klein to British Vogue, the Real Madrid man is leading the way when it comes to football\u2019s foray into fashion. But is he playing it safe? This Sunday, Jude Bellingham will line up with his England teammates for a match against Spain. But the footballer has been hittin"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "From the overblown to the ordinary? Met Gala 2027 to celebrate \u2018poetics of everyday\u2019",
+            "link": "https://www.theguardian.com/fashion/2026/nov/08/met-gala-2027-theme-poetics-everyday",
+            "summary": "Event regarded as Oscars of fashion industry replaces John Galliano retrospective with homage to the \u2018extra ordinary\u2019 A few months after the planned John Galliano Met Gala retrospective was cancelled amid a backlash focused on the designer\u2019s past, a more commonplace theme has bee"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "M&S takes on John Lewis in Christmas ad battle with topless \u2018shredded Santa\u2019",
+            "link": "https://www.theguardian.com/lifeandstyle/2026/nov/06/marks-and-spencer-john-lewis-christmas-ad-battle-james-norton-lucy-punch-topless-santa",
+            "summary": "James Norton and Lucy Punch star as a youthful Mr and Mrs Claus in lively ad about shared moments as well as shopping For years the \u201cChristmas advert moment\u201d has belonged to one brand. John Lewis\u2019s syrupy commercials featuring piano ballads and tearjerker storylines have given th"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "\u2018Pretty weird\u2019: How a viral video shows a striking discrepancy in men and women\u2019s knitwear",
+            "link": "https://www.theguardian.com/fashion/2026/nov/12/wool-pricing-natural-fibre-menswear-knitwear-women",
+            "summary": "Men are routinely getting more wool for their money \u2013 are women really paying a pink tax when they buy a jumper? \u2022 Don\u2019t get Fashion Statement delivered to your inbox? Sign up here It\u2019s officially cosy season. But before you treat yourself to a new wooly jumper, you may want to t"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "In a flap: how the butterfly became a symbol of gen Z resilience \u2013 and anxiety",
+            "link": "https://www.theguardian.com/fashion/2026/nov/19/beautiful-insects-how-the-butterfly-became-a-symbol-of-gen-z-girlhood-defiance-and-anxiety",
+            "summary": "The delicate insect has become fashion\u2019s favourite motif again \u2013 but having represented sexuality in the 90s and the soul in Greco-Roman times, what does it say about youth culture today? \u2022 Don\u2019t get Fashion Statement delivered to your inbox? Sign up here In the new Gucci campaig"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "361 best Christmas gifts for 2026 \u2013 tried, tested and loved by the Filter UK",
+            "link": "https://www.theguardian.com/thefilter/2026/nov/14/best-christmas-gifts-ideas-filter-uk-2026",
+            "summary": "We\u2019ve unboxed, nibbled and played with hundreds of gifts to find the perfect present for everyone Filled with dread about Christmas shopping? Luckily for you, we\u2019ve had a head start and spent the whole year playing, tasting, sipping, sniffing and putting hundreds of items to the "
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "Prince, the pope, and autumn 2026: purple is hot this season",
+            "link": "https://www.theguardian.com/fashion/2026/nov/06/prince-pope-autumn-2026-purple-hot-this-season",
+            "summary": "Spotted on Balenciaga, Celine and Valentino catwalks, purple is having a moment. If you really want to stand out, wear it with red The colour purple has links to royalty, the Catholic church, Prince, Gordon Brown\u2019s ties and Barney the dinosaur and it now has a new association \u2013 a"
+          },
+          {
+            "source": "The Guardian fashion",
+            "title": "Jess Cartner-Morley on fashion: to nail this year\u2019s British heritage look, just study Rivals",
+            "link": "https://www.theguardian.com/fashion/2026/oct/28/jess-cartner-morley-on-fashion-british-heritage-look-rivals",
+            "summary": "Thanks to Jilly Cooper, tartan and tweed, waxed jackets and wellies are a style vibe right now British heritage, in fashion terms, is a country where it is permanently October. A conker-brown and pleasant land, if you will. Brand Britain in the style sense comes into its own in a"
+          },
+          {
+            "source": "Vogue",
+            "title": "At Le Bal des D\u00e9butantes, Fashion Royalty, Supermodel Offspring, and Old-World Nobility Waltzed Into Society",
+            "link": "https://www.vogue.com/slideshow/le-bal-des-debutantes-paris-2026",
+            "summary": "This year saw 19 fresh-faced and bright-eyed debs\u2014including Claudia Schiffer's daughter Cl\u00e9mentine Vaughn, Elsa Peretti's great-niece Angera Brachetti Peretti, and Carolina Herrera's granddaughter Olimpia Baez-Herrera\u2014participate in Le Bal Des Debutantes at the Shangri-La Paris H"
+          },
+          {
+            "source": "Vogue",
+            "title": "Oscar Ouyang Is Dressing Himself\u2014and a New Generation of Dandies",
+            "link": "https://www.vogue.com/article/oscar-ouyang-is-dressing-himself-and-a-new-generation-of-dandies",
+            "summary": "With the launch of his online shop, the London-based designer is inviting a growing contingent of \u201cOscar boys and girls\u201d to partake in his playful subversion of British heritage dressing."
+          },
+          {
+            "source": "Vogue",
+            "title": "The Best Dressed Stars of the Week Dialed Up the Razzle-Dazzle Factor",
+            "link": "https://www.vogue.com/slideshow/10-best-dressed-stars-hoyeon-rihanna-keke-palmer",
+            "summary": "Glitzy holiday style is in full swing\u2014with lots of killer suits, great gowns, and sparkling diamond jewels."
+          },
+          {
+            "source": "Vogue",
+            "title": "Cl\u00e9mentine Vaughn Has Her \u2018Cinderella Fantasy\u2019 in Chlo\u00e9 at Le Bal des D\u00e9butantes",
+            "link": "https://www.vogue.com/article/clementine-vaughn-le-bal-des-debutantes-chloe-diary",
+            "summary": "From raiding her mother Claudia Schiffer\u2019s archive to interning at Chlo\u00e9, the Parsons student has been cultivating her own sense of style. For her society debut in Paris, she turned to Chemena Kamali."
+          },
+          {
+            "source": "Vogue",
+            "title": "Emma Corrin\u2019s Subversive Suiting Game Is Like No Other",
+            "link": "https://www.vogue.com/article/emma-corrin-suiting-style-pride-and-prejudice-2026-11-25",
+            "summary": "On their \u201cPride and Prejudice\u201d tour, Emma Corrin is leaning into cool, slightly-nineties tailoring that feels fresh."
+          },
+          {
+            "source": "Vogue",
+            "title": "With His New LA Hotel, Ian Schrager Still Knows How to Throw a Party",
+            "link": "https://www.vogue.com/article/public-west-hollywood-hotel-ian-schrager-interview",
+            "summary": "At the newly opened Public West Hollywood, the founder of Studio 54 and king of the boutique hotel brings his \u201cluxury for all\u201d ethos to a mid-century Sunset Strip landmark."
+          },
+          {
+            "source": "Vogue",
+            "title": "From the Archives: Jeffrey Steingarten\u2019s Three-Bird Culinary Odyssey",
+            "link": "https://www.vogue.com/article/1999/12/from-the-archives-birds-of-a-feather",
+            "summary": "In December 1999, Steingarten investigated the turducken\u2014a chicken stuffed inside a duck stuffed inside a turkey\u2014and the considerable lengths to which one might go to prepare it."
+          },
+          {
+            "source": "Vogue",
+            "title": "All the Red Carpet Looks From the 2026 Fashion Trust Arabia Awards",
+            "link": "https://www.vogue.com/slideshow/red-carpet-looks-2026-fashion-trust-arabia-awards-2026-11-29",
+            "summary": "From Salma Hayek and Lily James to Amina Khalil and Razane Jammal, see what the stars wore to celebrate the next generation of fashion talent in Doha."
+          },
+          {
+            "source": "Vogue",
+            "title": "The Story Behind Keira Knightley\u2019s Emerald-Green Slip Dress From \u2018Atonement\u2019",
+            "link": "https://www.vogue.com/article/keira-knightley-emerald-green-slip-dress-atonement",
+            "summary": "Nearly two decades after its big-screen debut, the Jacqueline Durran-designed dress is heading to auction at Christie\u2019s\u2014with a six-figure estimate."
+          }
+        ],
+        "term_counts": {
+          "garment": {
+            "jacket": 6,
+            "sweater": 1,
+            "coat": 5,
+            "knit": 2,
+            "suit": 1,
+            "boot": 4,
+            "bag": 1,
+            "denim": 1
+          },
+          "fiber": {
+            "cotton": 1,
+            "leather": 7,
+            "wool": 1,
+            "cashmere": 1
+          },
+          "color": {
+            "blue": 2,
+            "pink": 2,
+            "red": 6,
+            "brown": 2,
+            "green": 8,
+            "white": 5,
+            "burgundy": 1,
+            "cream": 2,
+            "black": 2
+          }
+        }
+      },
+      "note": "Product photos plus search interest have been shown to improve new-item sales forecasts (VISUELLE). These feeds are editorial. They describe the season the industry is already publishing, so treat them as a vocabulary census, not as that sales model.",
+      "error": null,
+      "fetched_at": "2026-11-30T03:45:03+00:00"
+    },
+    {
+      "id": "apparel_and_luxury_markets",
+      "signal_class": "markets",
+      "evidence": "plausible",
+      "predicts": "Whether an apparel, luxury, textile, or retail basket is already up or down over roughly six months. Not next season's look.",
+      "lead_time": "Coincident to lagging for aesthetics. Long-cycle only, and weakly, for the level of luxury demand.",
+      "source_name": "Yahoo Finance chart endpoint",
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/NKE?interval=1d&range=6mo",
+      "mode": "live",
+      "reading": {
+        "window": "6mo daily closes",
+        "quotes": [
+          {
+            "symbol": "NKE",
+            "label": "Nike",
+            "currency": "USD",
+            "price": 37.32,
+            "change_pct": -21.22,
+            "sessions": 128,
+            "group": "apparel_brands"
+          },
+          {
+            "symbol": "LULU",
+            "label": "Lululemon",
+            "currency": "USD",
+            "price": 108.01,
+            "change_pct": -17.76,
+            "sessions": 128,
+            "group": "apparel_brands"
+          },
+          {
+            "symbol": "PVH",
+            "label": "PVH",
+            "currency": "USD",
+            "price": 98.75,
+            "change_pct": 2.03,
+            "sessions": 128,
+            "group": "apparel_brands"
+          },
+          {
+            "symbol": "TPR",
+            "label": "Tapestry",
+            "currency": "USD",
+            "price": 128.02,
+            "change_pct": -11.95,
+            "sessions": 128,
+            "group": "apparel_brands"
+          },
+          {
+            "symbol": "RL",
+            "label": "Ralph Lauren",
+            "currency": "USD",
+            "price": 399.88,
+            "change_pct": 7.85,
+            "sessions": 128,
+            "group": "apparel_brands"
+          },
+          {
+            "symbol": "VFC",
+            "label": "VF Corp",
+            "currency": "USD",
+            "price": 22.25,
+            "change_pct": 24.09,
+            "sessions": 128,
+            "group": "apparel_brands"
+          },
+          {
+            "symbol": "MC.PA",
+            "label": "LVMH",
+            "currency": "EUR",
+            "price": 400.95,
+            "change_pct": -17.15,
+            "sessions": 133,
+            "group": "luxury"
+          },
+          {
+            "symbol": "KER.PA",
+            "label": "Kering",
+            "currency": "EUR",
+            "price": 178.9,
+            "change_pct": -28.55,
+            "sessions": 133,
+            "group": "luxury"
+          },
+          {
+            "symbol": "RMS.PA",
+            "label": "Hermes",
+            "currency": "EUR",
+            "price": 1283.5,
+            "change_pct": -21.45,
+            "sessions": 133,
+            "group": "luxury"
+          },
+          {
+            "symbol": "GIL",
+            "label": "Gildan",
+            "currency": "USD",
+            "price": 36.28,
+            "change_pct": -40.66,
+            "sessions": 128,
+            "group": "textile_manufacturing"
+          },
+          {
+            "symbol": "XRT",
+            "label": "SPDR S&P Retail ETF",
+            "currency": "USD",
+            "price": 90.69,
+            "change_pct": 5.93,
+            "sessions": 128,
+            "group": "retail_basket"
+          }
+        ],
+        "group_change_pct": {
+          "apparel_brands": -2.83,
+          "luxury": -22.38,
+          "textile_manufacturing": -40.66,
+          "retail_basket": 5.93
+        }
+      },
+      "note": "Plausible only as a coincident stress light. Cheraghali and coauthors found brand search predicts luxury stock returns, which is the reverse direction. M\u00fcller and Bleeker found macro and market series too noisy for short-term luxury revenue forecasts. A return is not a silhouette.",
+      "error": null,
+      "fetched_at": "2026-11-30T03:45:04+00:00"
+    }
+  ],
+  "hypotheses": [
+    {
+      "hero_piece": "hoodie",
+      "mentions": 13,
+      "colors": [
+        "green",
+        "red"
+      ],
+      "fibers": [
+        "leather",
+        "cotton",
+        "polyester"
+      ],
+      "aesthetics": [],
+      "status": "named in this run's public text",
+      "basis": "Count of a fixed word list across image titles, community posts, and editorial headlines in this run. Not a sales forecast."
+    },
+    {
+      "hero_piece": "shirt",
+      "mentions": 9,
+      "colors": [
+        "green",
+        "red"
+      ],
+      "fibers": [
+        "leather",
+        "cotton",
+        "polyester"
+      ],
+      "aesthetics": [],
+      "status": "named in this run's public text",
+      "basis": "Count of a fixed word list across image titles, community posts, and editorial headlines in this run. Not a sales forecast."
+    },
+    {
+      "hero_piece": "boot",
+      "mentions": 8,
+      "colors": [
+        "green",
+        "red"
+      ],
+      "fibers": [
+        "leather",
+        "cotton",
+        "polyester"
+      ],
+      "aesthetics": [],
+      "status": "named in this run's public text",
+      "basis": "Count of a fixed word list across image titles, community posts, and editorial headlines in this run. Not a sales forecast."
+    }
+  ],
+  "not_used": [
+    {
+      "name": "Hemline index",
+      "evidence": "folklore",
+      "why": "A 2010 archive study did not hold up in a later Google Trends test, and the author has called it an urban legend."
+    },
+    {
+      "name": "Lipstick index as a clothing signal",
+      "evidence": "folklore",
+      "why": "Scanner data supports a cosmetics shift in recessions. That is not an apparel silhouette."
+    },
+    {
+      "name": "Men's underwear index",
+      "evidence": "folklore",
+      "why": "An anecdote about the economy, not about style."
+    },
+    {
+      "name": "Twenty-year fashion cycle",
+      "evidence": "folklore",
+      "why": "Color archives have not shown a stable repeating cycle."
+    },
+    {
+      "name": "Pantone Color of the Year as a cause",
+      "evidence": "folklore",
+      "why": "Vogue garment colors did not follow the cards in the forecast year or the year after."
+    }
+  ]
+}

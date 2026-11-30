@@ -1,0 +1,30 @@
+{
+  "illustrative": true,
+  "cotton_futures": null,
+  "fred_cotton": null,
+  "nass_production": [],
+  "fred_cotton_status": "Sample row. No FRED key is baked in.",
+  "nass_status": "Sample row. No NASS key is baked in.",
+  "specialty_fibers": [
+    {
+      "fiber": "wool",
+      "grade": "plausible",
+      "detail": "Illustrative sample. Not a price. Apparel wool is a small share of world fiber."
+    },
+    {
+      "fiber": "silk",
+      "grade": "plausible",
+      "detail": "Illustrative sample. Not a price. Silk is about 0.1 percent of world fiber."
+    },
+    {
+      "fiber": "linen",
+      "grade": "plausible",
+      "detail": "Illustrative sample. Not a price. Flax shocks hit yarn price before they hit clothes."
+    },
+    {
+      "fiber": "hemp",
+      "grade": "plausible",
+      "detail": "Illustrative sample. Not a price. Lower water use is not a sales forecast."
+    }
+  ]
+}
