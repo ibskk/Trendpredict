@@ -1,8 +1,8 @@
 # TrendPredict
 
-Fashion signal tracker. A static page reads `data/latest_signals.json`, which the Python pipeline fills from public sources.
+Fashion signal tracker. The page is a quiet clothes rail: six categories on a circular rack, and a search field under it. Search reads `data/latest_signals.json`, which the Python pipeline fills from public sources.
 
-The page lists what each signal has been shown to predict, the usual lead time, and whether that row was a live fetch or a checked-in sample. It does not report a prediction accuracy. Hemlines, lipstick, the underwear index, a fixed 20-year cycle, and Pantone's Color of the Year are recorded as signals the pipeline refuses to use.
+The report does not include a prediction accuracy. Hemlines, lipstick, the underwear index, a fixed 20-year cycle, and Pantone's Color of the Year are recorded as signals the pipeline refuses to use.
 
 ## Run
 
@@ -11,7 +11,7 @@ python -m trendpredict
 python -m http.server 8000
 ```
 
-Open `http://127.0.0.1:8000/`. Fetching the report from a `file://` URL fails in the browser, and the page says so.
+Open `http://127.0.0.1:8000/`. Drag the rail, or use the arrow keys. Search looks through the categories and the signal report. A `file://` URL cannot load that report, and the search note says so.
 
 `python -m trendpredict --offline` writes the sample fixtures and does not touch the network. That path is what the tests use.
 

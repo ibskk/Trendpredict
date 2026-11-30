@@ -70,9 +70,15 @@ def test_committed_report_has_live_signals_and_no_accuracy_field():
 
 def test_page_drops_expired_image_links_and_false_volume_claim():
     html = (ROOT / "index.html").read_text(encoding="utf-8")
+    app = (ROOT / "app.js").read_text(encoding="utf-8")
+    rail = (ROOT / "rail.js").read_text(encoding="utf-8")
     assert "oaidalleapiprodscus" not in html
     assert "1,500" not in html
-    assert "latest_signals.json" in html
+    assert "latest_signals.json" in app
+    order = ["Men", "Women", "Unisex", "Sports", "High fashion", "Work"]
+    positions = [rail.index(f'"{name}"') for name in order]
+    assert positions == sorted(positions)
+    assert 'id="search"' in html
     archive = json.loads((ROOT / "trend_collection_20260106_131326.json").read_text())
     assert all(outfit["image_url"] is None for outfit in archive["outfits"])
     assert "oaidalleapiprodscus" not in json.dumps(archive)

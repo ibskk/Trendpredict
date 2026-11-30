@@ -3,547 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TrendPredict.exe - Fashion Signal Tracker</title>
+    <title>TrendPredict</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+        :root {
+            --cream: #f3ead7;
+            --ink: #2c2824;
+            --rust: #8c4a32;
+            --olive: #5c6148;
+            --teal: #4d6f6a;
+            --line: rgba(44, 40, 36, 0.22);
+        }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: var(--cream);
+            color: var(--ink);
+        }
 
         body {
-            font-family: 'Courier New', 'VT323', monospace;
-            background: #c0c0c0;
-            color: #000;
-            line-height: 1.4;
-        }
-
-        .window {
-            max-width: 1200px;
-            margin: 20px auto;
-            background: #c0c0c0;
-            border: 3px solid;
-            border-color: #fff #000 #000 #fff;
-            box-shadow: 2px 2px 0 #000;
-        }
-
-        .title-bar {
-            background: linear-gradient(to right, #000080, #1084d0);
-            color: #fff;
-            padding: 4px 6px;
+            font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            font-size: 15px;
+            line-height: 1.45;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            font-weight: bold;
-            font-size: 14px;
         }
 
-        .title-bar-text { display: flex; align-items: center; gap: 8px; }
-        .title-bar-controls { display: flex; gap: 4px; }
-
-        .title-bar-controls button {
-            width: 20px;
-            height: 18px;
-            background: #c0c0c0;
-            border: 2px solid;
-            border-color: #fff #000 #000 #fff;
-            font-size: 12px;
-            padding: 0;
-            font-weight: bold;
-        }
-
-        .menu-bar {
-            background: #c0c0c0;
-            border-bottom: 2px solid #808080;
-            padding: 4px;
+        main {
+            width: min(960px, 100%);
+            min-height: 100vh;
             display: flex;
-            gap: 15px;
-            font-size: 14px;
-        }
-
-        .menu-bar button {
-            background: transparent;
-            border: 0;
-            font: inherit;
-            cursor: pointer;
-            text-decoration: underline;
-        }
-
-        .toolbar {
-            background: #c0c0c0;
-            padding: 8px;
-            border-bottom: 2px solid #808080;
-            display: flex;
-            gap: 4px;
+            flex-direction: column;
             align-items: center;
-            flex-wrap: wrap;
+            padding: 4vh 20px 8vh;
         }
 
-        .toolbar button, .toolbar input {
-            background: #c0c0c0;
-            border: 2px solid;
-            border-color: #fff #000 #000 #fff;
-            padding: 4px 12px;
-            font-family: inherit;
-            font-size: 12px;
+        #stage {
+            width: min(880px, 100%);
+            height: min(62vh, 620px);
+            min-height: 380px;
+            flex: 1 1 auto;
+            cursor: grab;
         }
 
-        .toolbar button { cursor: pointer; }
-        .toolbar button:active { border-color: #000 #fff #fff #000; }
-        .toolbar input { background: #fff; min-width: 180px; }
+        #stage:active { cursor: grabbing; }
 
-        .content { background: #fff; padding: 20px; min-height: 600px; }
-
-        .header-section {
-            border: 2px solid #000;
-            padding: 20px;
-            margin-bottom: 20px;
-            background: #000;
-            color: #00ff00;
-            font-family: 'VT323', monospace;
-            font-size: 18px;
-            text-align: center;
-        }
-
-        .header-section h1 { font-size: 32px; margin-bottom: 10px; letter-spacing: 2px; }
-
-        .meta-info, .notice, .error-box {
-            border: 2px solid #000;
-            padding: 10px;
-            margin-bottom: 20px;
-            font-size: 13px;
-        }
-
-        .meta-info { background: #ffffcc; }
-        .notice { background: #fff; }
-        .error-box { background: #ffcccc; }
-
-        h2 { font-size: 16px; margin: 18px 0 10px; }
-
-        .outfit-grid, .signal-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 20px;
-        }
-
-        .outfit-window, .signal-card {
-            background: #c0c0c0;
-            border: 3px solid;
-            border-color: #fff #000 #000 #fff;
-            box-shadow: 2px 2px 0 #808080;
-        }
-
-        .outfit-title-bar, .signal-title {
-            background: linear-gradient(to right, #000080, #1084d0);
-            color: #fff;
-            padding: 4px 6px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .outfit-content, .signal-body { padding: 8px; background: #fff; border: 2px inset #808080; margin: 4px; }
-
-        .outfit-image {
+        #stage canvas {
             width: 100%;
-            aspect-ratio: 1;
-            background: #000;
-            border: 2px solid #000;
+            height: 100%;
+            display: block;
+            touch-action: none;
+        }
+
+        .category-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 10px;
-            color: #00ff00;
-            font-family: 'VT323', monospace;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        #category {
+            min-width: 9rem;
             text-align: center;
-            padding: 12px;
+            font-size: 15px;
+            letter-spacing: 0.04em;
         }
 
-        .outfit-image img { width: 100%; height: 100%; object-fit: cover; }
+        .nav {
+            background: none;
+            border: 0;
+            color: var(--rust);
+            font: inherit;
+            font-size: 20px;
+            line-height: 1;
+            padding: 8px 10px;
+            cursor: pointer;
+        }
 
-        .info-box, .kv {
-            background: #c0c0c0;
-            border: 2px solid;
-            border-color: #808080 #fff #fff #808080;
-            padding: 8px;
-            margin-top: 8px;
+        .nav:focus-visible, #search:focus-visible {
+            outline: 1px solid var(--teal);
+            outline-offset: 3px;
+        }
+
+        #search-form {
+            width: min(520px, 100%);
+            margin-top: 36px;
+        }
+
+        #search {
+            width: 100%;
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--ink);
+            font: inherit;
+            font-size: 15px;
+            padding: 12px 2px 8px;
+        }
+
+        #search::placeholder { color: rgba(44, 40, 36, 0.45); }
+
+        #note {
+            width: min(520px, 100%);
+            min-height: 1.2em;
+            margin: 10px 0 0;
+            color: var(--olive);
+            font-size: 13px;
+        }
+
+        #results {
+            width: min(520px, 100%);
+            list-style: none;
+            margin: 6px 0 0;
+            padding: 0;
+        }
+
+        #results li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(44, 40, 36, 0.08);
+            font-size: 14px;
+        }
+
+        #results li[data-clickable="1"] { cursor: pointer; }
+
+        .kind {
+            color: var(--rust);
             font-size: 12px;
+            letter-spacing: 0.04em;
+            margin-right: 8px;
         }
 
-        .field-row, .kv div {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 4px 12px;
-            padding: 4px 0;
-            border-bottom: 1px dotted #808080;
-        }
-
-        .field-row > :last-child, .kv div > :last-child {
-            flex: 1 1 12rem;
-        }
-
-        .field-label { font-weight: bold; color: #000080; }
-        .badge { padding: 1px 6px; font-weight: bold; }
-        .proven { background: #008000; color: #fff; }
-        .plausible { background: #000080; color: #fff; }
-        .folklore { background: #800000; color: #fff; }
-        .sample { background: #808000; color: #fff; }
-        .live { background: #008000; color: #fff; }
-
-        .component-list {
-            background: #fff;
-            border: 2px inset #808080;
-            padding: 8px;
-            margin-top: 8px;
-            font-size: 11px;
-        }
-
-        .hidden { display: none; }
-        a { color: #000080; }
-
-        .status-bar {
-            background: #c0c0c0;
-            border-top: 2px solid #808080;
-            padding: 4px 8px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-        }
-
-        .status-panel {
-            border: 2px solid;
-            border-color: #808080 #fff #fff #808080;
-            padding: 2px 8px;
+        .detail {
+            color: var(--olive);
+            font-size: 13px;
+            margin-top: 2px;
         }
     </style>
 </head>
 <body>
-    <div class="window">
-        <div class="title-bar">
-            <div class="title-bar-text">
-                <span aria-hidden="true">📁</span>
-                <span>TrendPredict.exe - [Fashion Signal Tracker]</span>
-            </div>
-            <div class="title-bar-controls" aria-hidden="true">
-                <button type="button" tabindex="-1">_</button>
-                <button type="button" tabindex="-1">□</button>
-                <button type="button" tabindex="-1">X</button>
-            </div>
+    <main>
+        <div id="stage" aria-label="Circular clothes rail. Drag, or use the arrow keys, to move between categories."></div>
+        <div class="category-row">
+            <button type="button" class="nav" id="prev" aria-label="Previous category">‹</button>
+            <div id="category">Men</div>
+            <button type="button" class="nav" id="next" aria-label="Next category">›</button>
         </div>
-
-        <div class="menu-bar">
-            <button type="button" id="help-button">Help</button>
-        </div>
-
-        <div class="toolbar">
-            <button type="button" id="back-button">Back</button>
-            <button type="button" id="refresh-button">Refresh</button>
-            <button type="button" id="home-button">Home</button>
-            <input id="search-input" type="search" placeholder="Filter signals" aria-label="Filter signals">
-            <button type="button" id="download-button">Download</button>
-        </div>
-
-        <div class="content">
-            <div class="header-section">
-                <h1>▼ TRENDPREDICT ▼</h1>
-                <p>&gt;&gt; Public-source fashion signal tracker &lt;&lt;</p>
-            </div>
-
-            <div class="meta-info" id="meta">Loading data/latest_signals.json</div>
-            <div class="error-box hidden" id="error"></div>
-            <p class="notice" id="method">
-                Rows are observations. A sample row is a fixture, used when a feed is blocked or an API key is unset.
-                The page does not show a prediction accuracy. Hemlines, lipstick, the underwear index, a 20-year cycle,
-                and Pantone's Color of the Year are listed under signals this run does not use.
-            </p>
-
-            <h2>Named in this run</h2>
-            <div class="outfit-grid" id="hypotheses"></div>
-
-            <h2>Signals, strongest evidence first</h2>
-            <div class="signal-grid" id="signals"></div>
-
-            <h2 id="not-used-heading">Not used</h2>
-            <div class="signal-grid" id="not-used"></div>
-        </div>
-
-        <div class="status-bar">
-            <div class="status-panel" id="status-ready">Loading</div>
-            <div class="status-panel" id="status-count">0 signals</div>
-            <div class="status-panel">TrendPredict</div>
-        </div>
-    </div>
-    <script>
-        const REPORT_URL = "data/latest_signals.json";
-        const IMAGE_HOSTS = ["wikimedia.org", "wikipedia.org"];
-        let report = null;
-
-        const meta = document.getElementById("meta");
-        const errorBox = document.getElementById("error");
-        const hypotheses = document.getElementById("hypotheses");
-        const signals = document.getElementById("signals");
-        const notUsed = document.getElementById("not-used");
-
-        function el(tag, className, text) {
-            const node = document.createElement(tag);
-            if (className) node.className = className;
-            if (text != null) node.textContent = text;
-            return node;
+        <form id="search-form" role="search">
+            <input id="search" type="search" placeholder="Search" autocomplete="off" aria-label="Search" enterkeyhint="search">
+        </form>
+        <p id="note"></p>
+        <ul id="results"></ul>
+    </main>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
         }
-
-        function safeHttpUrl(value) {
-            try {
-                const url = new URL(value);
-                if (url.protocol === "https:" || url.protocol === "http:") return url.href;
-            } catch (err) {
-                return "";
-            }
-            return "";
-        }
-
-        function safeImageUrl(value) {
-            try {
-                const url = new URL(value);
-                if (url.protocol !== "https:") return "";
-                const host = url.hostname;
-                if (IMAGE_HOSTS.some((allowed) => host === allowed || host.endsWith("." + allowed))) {
-                    return url.href;
-                }
-            } catch (err) {
-                return "";
-            }
-            return "";
-        }
-
-        function badge(text, kind) {
-            return el("span", "badge " + kind, text);
-        }
-
-        function showError(message) {
-            errorBox.classList.remove("hidden");
-            errorBox.textContent = message;
-            document.getElementById("status-ready").textContent = "Error";
-        }
-
-        function clear(node) {
-            while (node.firstChild) node.removeChild(node.firstChild);
-        }
-
-        function matchingImage(piece) {
-            const needle = String(piece || "").toLowerCase();
-            if (!needle || !report) return "";
-            for (const signal of report.signals || []) {
-                const images = (signal.reading && signal.reading.images) || [];
-                for (const image of images) {
-                    if (String(image.title || "").toLowerCase().includes(needle)) {
-                        const src = safeImageUrl(image.thumb_url);
-                        if (src) return src;
-                    }
-                }
-            }
-            return "";
-        }
-
-        function renderHypotheses() {
-            clear(hypotheses);
-            const rows = report.hypotheses || [];
-            if (!rows.length) {
-                hypotheses.appendChild(el("p", "notice", "No garment words from the fixed list showed up in this run."));
-                return;
-            }
-            rows.forEach((row, index) => {
-                const card = el("article", "outfit-window");
-                card.appendChild(el("div", "outfit-title-bar", "NAMED_" + String(index + 1).padStart(2, "0")));
-                const body = el("div", "outfit-content");
-                const frame = el("div", "outfit-image");
-                const src = matchingImage(row.hero_piece);
-                if (src) {
-                    const img = document.createElement("img");
-                    img.src = src;
-                    img.alt = row.hero_piece;
-                    frame.appendChild(img);
-                } else {
-                    frame.appendChild(el("span", null, "NO MATCHING PUBLIC IMAGE"));
-                }
-                body.appendChild(frame);
-                const info = el("div", "info-box");
-                info.appendChild(field("NAMED PIECE", row.hero_piece));
-                info.appendChild(field("MENTIONS", String(row.mentions)));
-                info.appendChild(field("STATUS", row.status));
-                body.appendChild(info);
-                const colors = el("div", "info-box");
-                colors.appendChild(el("div", null, "COLORS IN THIS RUN: " + ((row.colors || []).join(", ") || "none")));
-                colors.appendChild(el("div", null, "FIBERS IN THIS RUN: " + ((row.fibers || []).join(", ") || "none")));
-                body.appendChild(colors);
-                const basis = el("div", "component-list");
-                basis.appendChild(el("div", null, row.basis));
-                body.appendChild(basis);
-                card.appendChild(body);
-                hypotheses.appendChild(card);
-            });
-        }
-
-        function field(label, value) {
-            const row = el("div", "field-row");
-            row.appendChild(el("span", "field-label", label));
-            row.appendChild(el("span", null, value));
-            return row;
-        }
-
-        function renderReading(reading) {
-            const box = el("div", "kv");
-            if (!reading || typeof reading !== "object") {
-                box.appendChild(el("div", null, "No reading"));
-                return box;
-            }
-            const skip = new Set(["images", "stories", "excerpts", "term_counts"]);
-            Object.keys(reading).forEach((key) => {
-                if (skip.has(key)) return;
-                const value = reading[key];
-                if (value == null || value === "") return;
-                let text;
-                if (typeof value === "object") text = JSON.stringify(value);
-                else text = String(value);
-                if (text.length > 500) text = text.slice(0, 500) + "…";
-                const row = el("div");
-                row.appendChild(el("span", "field-label", key));
-                row.appendChild(el("span", null, text));
-                box.appendChild(row);
-            });
-            const counts = reading.term_counts;
-            if (counts && typeof counts === "object") {
-                const flat = [];
-                Object.keys(counts).forEach((group) => {
-                    Object.keys(counts[group] || {}).forEach((term) => {
-                        flat.push(term + " " + counts[group][term]);
-                    });
-                });
-                if (flat.length) {
-                    const row = el("div");
-                    row.appendChild(el("span", "field-label", "terms"));
-                    row.appendChild(el("span", null, flat.join(", ")));
-                    box.appendChild(row);
-                }
-            }
-            return box;
-        }
-
-        function renderSignals(query) {
-            clear(signals);
-            const needle = query.trim().toLowerCase();
-            (report.signals || []).forEach((signal) => {
-                const blob = [
-                    signal.id, signal.signal_class, signal.evidence, signal.predicts,
-                    signal.note, signal.source_name, signal.mode
-                ].join(" ").toLowerCase();
-                const card = el("article", "signal-card");
-                if (needle && !blob.includes(needle)) card.classList.add("hidden");
-                const title = el("div", "signal-title");
-                title.appendChild(document.createTextNode(signal.signal_class + " · " + signal.id + " "));
-                title.appendChild(badge(signal.evidence, signal.evidence));
-                title.appendChild(document.createTextNode(" "));
-                title.appendChild(badge(signal.mode, signal.mode));
-                card.appendChild(title);
-                const body = el("div", "signal-body");
-                body.appendChild(field("PREDICTS", signal.predicts));
-                body.appendChild(field("LEAD", signal.lead_time));
-                const source = el("div", "field-row");
-                source.appendChild(el("span", "field-label", "SOURCE"));
-                const href = safeHttpUrl(signal.source_url);
-                if (href) {
-                    const link = el("a", null, signal.source_name);
-                    link.href = href;
-                    link.rel = "noreferrer";
-                    source.appendChild(link);
-                } else {
-                    source.appendChild(el("span", null, signal.source_name));
-                }
-                body.appendChild(source);
-                if (signal.error) body.appendChild(field("FETCH", signal.error));
-                body.appendChild(el("p", "component-list", signal.note));
-                body.appendChild(renderReading(signal.reading));
-                const thumbs = el("div", "outfit-grid");
-                ((signal.reading && signal.reading.images) || []).slice(0, 4).forEach((image) => {
-                    const src = safeImageUrl(image.thumb_url);
-                    if (!src) return;
-                    const frame = el("div", "outfit-image");
-                    const img = document.createElement("img");
-                    img.src = src;
-                    img.alt = image.title || "Fashion image";
-                    frame.appendChild(img);
-                    thumbs.appendChild(frame);
-                });
-                if (thumbs.childNodes.length) body.appendChild(thumbs);
-                card.appendChild(body);
-                signals.appendChild(card);
-            });
-        }
-
-        function renderNotUsed() {
-            clear(notUsed);
-            (report.not_used || []).forEach((item) => {
-                const card = el("article", "signal-card");
-                const title = el("div", "signal-title");
-                title.appendChild(document.createTextNode(item.name + " "));
-                title.appendChild(badge(item.evidence, item.evidence));
-                card.appendChild(title);
-                const body = el("div", "signal-body");
-                body.appendChild(el("p", null, item.why));
-                card.appendChild(body);
-                notUsed.appendChild(card);
-            });
-        }
-
-        function render() {
-            const live = (report.signals || []).filter((signal) => signal.mode === "live").length;
-            const sample = (report.signals || []).length - live;
-            meta.textContent = "Generated " + report.generated_at + " · " + live + " live · " + sample + " sample. " + report.disclaimer;
-            document.getElementById("status-ready").textContent = "Ready";
-            document.getElementById("status-count").textContent = (report.signals || []).length + " signals";
-            renderHypotheses();
-            renderSignals(document.getElementById("search-input").value || "");
-            renderNotUsed();
-        }
-
-        async function loadReport() {
-            errorBox.classList.add("hidden");
-            meta.textContent = "Loading data/latest_signals.json";
-            document.getElementById("status-ready").textContent = "Loading";
-            try {
-                const response = await fetch(REPORT_URL, { cache: "no-store" });
-                if (!response.ok) throw new Error("HTTP " + response.status + " for " + REPORT_URL);
-                report = await response.json();
-                if (!report || !Array.isArray(report.signals)) throw new Error("Report has no signals array");
-                render();
-            } catch (err) {
-                const hint = location.protocol === "file:"
-                    ? " Open the folder with a local server. A file:// page cannot load the report."
-                    : "";
-                showError("Could not load the signal report. " + err.message + "." + hint);
-            }
-        }
-
-        document.getElementById("refresh-button").addEventListener("click", loadReport);
-        document.getElementById("back-button").addEventListener("click", () => history.back());
-        document.getElementById("home-button").addEventListener("click", () => window.scrollTo(0, 0));
-        document.getElementById("help-button").addEventListener("click", () => {
-            document.getElementById("method").scrollIntoView({ behavior: "smooth" });
-        });
-        document.getElementById("search-input").addEventListener("input", () => {
-            if (report) renderSignals(document.getElementById("search-input").value || "");
-        });
-        document.getElementById("download-button").addEventListener("click", () => {
-            if (!report) return;
-            const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const link = el("a");
-            link.href = url;
-            link.download = "latest_signals.json";
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            URL.revokeObjectURL(url);
-        });
-
-        loadReport();
+    }
     </script>
+    <script type="module" src="app.js"></script>
 </body>
 </html>
