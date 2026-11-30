@@ -1,0 +1,9 @@
+{
+  "illustrative": true,
+  "city": "New York",
+  "recent_days": 7,
+  "recent_mean_max_c": null,
+  "forecast_days": 7,
+  "forecast_mean_max_c": null,
+  "sentence": "Illustrative sample. No temperature was measured for this row."
+}

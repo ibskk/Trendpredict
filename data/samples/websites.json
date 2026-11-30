@@ -1,0 +1,17 @@
+{
+  "illustrative": true,
+  "story_count": 1,
+  "stories": [
+    {
+      "source": "sample",
+      "title": "Illustrative headline about linen trousers",
+      "link": "",
+      "summary": "Not a live article."
+    }
+  ],
+  "term_counts": {
+    "garment": {"trouser": 2},
+    "fiber": {"linen": 2},
+    "color": {"white": 1}
+  }
+}

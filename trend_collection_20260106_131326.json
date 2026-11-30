@@ -2,6 +2,7 @@
   "generation_date": "2026-01-06T13:13:26.763479",
   "generation_method": "trend-based",
   "outfit_count": 3,
+  "image_note": "Signed image URLs from the original file were removed. They had expired and embedded request signatures.",
   "outfits": [
     {
       "outfit_id": "outfit_20260106_1",
@@ -18,7 +19,7 @@
         "denim"
       ],
       "full_description": "Full body fashion photograph. Model wearing leather jacket as the focal piece, paired with black shirt, white pants, black sneakers. Clean minimalist studio background. Natural lighting. Contemporary fashion editorial style. Photorealistic, high detail.",
-      "image_url": "https://oaidalleapiprodscus.blob.core.windows.net/private/org-mVb4EBbbXato1mOlNIk9ewP6/user-vDU79gbnGBbv76qOZyCyEjVX/img-hVrujjPFAh3Eazi4xaSS7IrC.png?st=2026-01-06T17%3A12%3A56Z&se=2026-01-06T19%3A12%3A56Z&sp=r&sv=2024-08-04&sr=b&rscd=inline&rsct=image/png&skoid=77e5a8ec-6bd1-4477-8afc-16703a64f029&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-01-06T17%3A30%3A21Z&ske=2026-01-07T17%3A30%3A21Z&sks=b&skv=2024-08-04&sig=RtueUQH/VT5ITO1%2BQtDRjkrXcQoCNFw4fgF84cCed9w%3D"
+      "image_url": null
     },
     {
       "outfit_id": "outfit_20260106_2",
@@ -35,7 +36,7 @@
         "denim"
       ],
       "full_description": "Full body fashion photograph. Model wearing mini bag as the focal piece, paired with white shirt, white pants, black sneakers. Clean minimalist studio background. Natural lighting. Contemporary fashion editorial style. Photorealistic, high detail.",
-      "image_url": "https://oaidalleapiprodscus.blob.core.windows.net/private/org-mVb4EBbbXato1mOlNIk9ewP6/user-vDU79gbnGBbv76qOZyCyEjVX/img-2mDWl2W67Bqpl4erSGxJK60I.png?st=2026-01-06T17%3A13%3A09Z&se=2026-01-06T19%3A13%3A09Z&sp=r&sv=2024-08-04&sr=b&rscd=inline&rsct=image/png&skoid=13da7400-b3f7-4f8c-9cba-908fecbd114c&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-01-06T15%3A49%3A23Z&ske=2026-01-07T15%3A49%3A23Z&sks=b&skv=2024-08-04&sig=e4MWuQSwJratZazOMf/pt7QyHbjbXI1dVrMEggMlv6w%3D"
+      "image_url": null
     },
     {
       "outfit_id": "outfit_20260106_3",
@@ -52,7 +53,7 @@
         "denim"
       ],
       "full_description": "Full body fashion photograph. Model wearing leather bag as the focal piece, paired with white shirt, white pants, black sneakers. Clean minimalist studio background. Natural lighting. Contemporary fashion editorial style. Photorealistic, high detail.",
-      "image_url": "https://oaidalleapiprodscus.blob.core.windows.net/private/org-mVb4EBbbXato1mOlNIk9ewP6/user-vDU79gbnGBbv76qOZyCyEjVX/img-5AuZ8HhW56rGySp09Hy3ZImo.png?st=2026-01-06T17%3A13%3A26Z&se=2026-01-06T19%3A13%3A26Z&sp=r&sv=2024-08-04&sr=b&rscd=inline&rsct=image/png&skoid=9346e9b9-5d29-4d37-a0a9-c6f95f09f79d&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-01-06T17%3A51%3A25Z&ske=2026-01-07T17%3A51%3A25Z&sks=b&skv=2024-08-04&sig=8JUilCMjxW1mAOJ/9JUxJH8c7rzyVx/7C3cAP0I888I%3D"
+      "image_url": null
     }
   ]
 }

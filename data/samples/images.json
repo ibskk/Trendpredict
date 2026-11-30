@@ -1,0 +1,16 @@
+{
+  "illustrative": true,
+  "image_count": 1,
+  "images": [
+    {
+      "title": "Sample runway photograph of a coat",
+      "thumb_url": "",
+      "page_url": ""
+    }
+  ],
+  "term_counts": {
+    "garment": {"coat": 2, "jacket": 1},
+    "color": {"black": 1}
+  },
+  "queries": ["sample"]
+}

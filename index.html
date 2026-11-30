@@ -3,448 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TrendPredict.exe - Fashion Aesthetic Tracker</title>
+    <title>TrendPredict</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
-        
-        * {
+        :root {
+            --cream: #f3ead7;
+            --ink: #2c2824;
+            --rust: #8c4a32;
+            --olive: #5c6148;
+            --teal: #4d6f6a;
+            --line: rgba(44, 40, 36, 0.22);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
             margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+            min-height: 100%;
+            background: var(--cream);
+            color: var(--ink);
         }
-        
+
         body {
-            font-family: 'Courier New', 'VT323', monospace;
-            background: #c0c0c0;
-            color: #000;
-            line-height: 1.4;
-            image-rendering: pixelated;
-        }
-        
-        .window {
-            max-width: 1200px;
-            margin: 20px auto;
-            background: #c0c0c0;
-            border: 3px solid;
-            border-color: #fff #000 #000 #fff;
-            box-shadow: 2px 2px 0px #000;
-        }
-        
-        .title-bar {
-            background: linear-gradient(to right, #000080, #1084d0);
-            color: #fff;
-            padding: 4px 6px;
+            font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            font-size: 15px;
+            line-height: 1.45;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        
-        .title-bar-text {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .title-bar-controls {
-            display: flex;
-            gap: 4px;
-        }
-        
-        .title-bar-controls button {
-            width: 20px;
-            height: 18px;
-            background: #c0c0c0;
-            border: 2px solid;
-            border-color: #fff #000 #000 #fff;
-            font-size: 12px;
-            padding: 0;
-            cursor: pointer;
-            font-weight: bold;
-        }
-        
-        .menu-bar {
-            background: #c0c0c0;
-            border-bottom: 2px solid #808080;
-            padding: 4px;
-            display: flex;
-            gap: 15px;
-            font-size: 14px;
-        }
-        
-        .menu-bar span {
-            cursor: pointer;
-            text-decoration: underline;
-        }
-        
-        .toolbar {
-            background: #c0c0c0;
-            padding: 8px;
-            border-bottom: 2px solid #808080;
-            display: flex;
-            gap: 4px;
+            flex-direction: column;
             align-items: center;
         }
-        
-        .toolbar button {
-            background: #c0c0c0;
-            border: 2px solid;
-            border-color: #fff #000 #000 #fff;
-            padding: 4px 12px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 12px;
+
+        main {
+            width: min(960px, 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4vh 20px 8vh;
         }
-        
-        .toolbar button:active {
-            border-color: #000 #fff #fff #000;
+
+        #stage {
+            width: min(880px, 100%);
+            height: min(62vh, 620px);
+            min-height: 380px;
+            flex: 1 1 auto;
+            cursor: grab;
         }
-        
-        .content {
-            background: #fff;
-            padding: 20px;
-            min-height: 600px;
-        }
-        
-        .header-section {
-            border: 2px solid #000;
-            padding: 20px;
-            margin-bottom: 20px;
-            background: #000;
-            color: #00ff00;
-            font-family: 'VT323', monospace;
-            font-size: 18px;
-            text-align: center;
-        }
-        
-        .header-section h1 {
-            font-size: 32px;
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-        }
-        
-        .meta-info {
-            background: #ffffcc;
-            border: 2px solid #000;
-            padding: 10px;
-            margin-bottom: 20px;
-            font-size: 13px;
-        }
-        
-        .outfit-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 20px;
-        }
-        
-        .outfit-window {
-            background: #c0c0c0;
-            border: 3px solid;
-            border-color: #fff #000 #000 #fff;
-            box-shadow: 2px 2px 0px #808080;
-        }
-        
-        .outfit-title-bar {
-            background: linear-gradient(to right, #000080, #1084d0);
-            color: #fff;
-            padding: 4px 6px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        
-        .outfit-content {
-            padding: 8px;
-            background: #fff;
-            border: 2px inset #808080;
-            margin: 4px;
-        }
-        
-        .outfit-image {
+
+        #stage:active { cursor: grabbing; }
+
+        #stage canvas {
             width: 100%;
-            aspect-ratio: 1;
-            background: #000;
-            border: 2px solid #000;
+            height: 100%;
+            display: block;
+            touch-action: none;
+        }
+
+        .category-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 10px;
-            position: relative;
-        }
-        
-        .outfit-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .info-box {
-            background: #c0c0c0;
-            border: 2px solid;
-            border-color: #808080 #fff #fff #808080;
-            padding: 8px;
-            margin-top: 8px;
-            font-size: 12px;
-        }
-        
-        .field-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 4px 0;
-            border-bottom: 1px dotted #808080;
-        }
-        
-        .field-row:last-child {
-            border-bottom: none;
-        }
-        
-        .field-label {
-            font-weight: bold;
-            color: #000080;
-        }
-        
-        .color-palette {
-            display: flex;
             gap: 8px;
-            margin: 8px 0;
+            margin-top: 2px;
         }
-        
-        .color-box {
-            width: 40px;
-            height: 40px;
-            border: 2px solid #000;
-            box-shadow: 1px 1px 0px #000;
+
+        #category {
+            min-width: 9rem;
+            text-align: center;
+            font-size: 15px;
+            letter-spacing: 0.04em;
         }
-        
-        .component-list {
-            background: #fff;
-            border: 2px inset #808080;
-            padding: 8px;
-            margin-top: 8px;
-            font-size: 11px;
-            font-family: 'Courier New', monospace;
+
+        .nav {
+            background: none;
+            border: 0;
+            color: var(--rust);
+            font: inherit;
+            font-size: 20px;
+            line-height: 1;
+            padding: 8px 10px;
+            cursor: pointer;
         }
-        
-        .component-item {
-            padding: 3px 0;
+
+        .nav:focus-visible, #search:focus-visible {
+            outline: 1px solid var(--teal);
+            outline-offset: 3px;
         }
-        
-        .status-bar {
-            background: #c0c0c0;
-            border-top: 2px solid #808080;
-            padding: 4px 8px;
-            display: flex;
-            justify-content: space-between;
+
+        #search-form {
+            width: min(520px, 100%);
+            margin-top: 36px;
+        }
+
+        #search {
+            width: 100%;
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--ink);
+            font: inherit;
+            font-size: 15px;
+            padding: 12px 2px 8px;
+        }
+
+        #search::placeholder { color: rgba(44, 40, 36, 0.45); }
+
+        #note {
+            width: min(520px, 100%);
+            min-height: 1.2em;
+            margin: 10px 0 0;
+            color: var(--olive);
+            font-size: 13px;
+        }
+
+        #results {
+            width: min(520px, 100%);
+            list-style: none;
+            margin: 6px 0 0;
+            padding: 0;
+        }
+
+        #results li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(44, 40, 36, 0.08);
+            font-size: 14px;
+        }
+
+        #results li[data-clickable="1"] { cursor: pointer; }
+
+        .kind {
+            color: var(--rust);
             font-size: 12px;
+            letter-spacing: 0.04em;
+            margin-right: 8px;
         }
-        
-        .status-panel {
-            border: 2px solid;
-            border-color: #808080 #fff #fff #808080;
-            padding: 2px 8px;
-        }
-        
-        .hero-badge {
-            background: #ff0000;
-            color: #fff;
-            padding: 2px 8px;
-            border-radius: 3px;
-            font-size: 10px;
-            font-weight: bold;
-            display: inline-block;
-            margin-left: 8px;
+
+        .detail {
+            color: var(--olive);
+            font-size: 13px;
+            margin-top: 2px;
         }
     </style>
 </head>
 <body>
-    <div class="window">
-        <div class="title-bar">
-            <div class="title-bar-text">
-                <span>📁</span>
-                <span>TrendPredict.exe - [Fashion Aesthetic Tracker]</span>
-            </div>
-            <div class="title-bar-controls">
-                <button>_</button>
-                <button>□</button>
-                <button>X</button>
-            </div>
+    <main>
+        <div id="stage" aria-label="Circular clothes rail. Drag, or use the arrow keys, to move between categories."></div>
+        <div class="category-row">
+            <button type="button" class="nav" id="prev" aria-label="Previous category">‹</button>
+            <div id="category">Men</div>
+            <button type="button" class="nav" id="next" aria-label="Next category">›</button>
         </div>
-        
-        <div class="menu-bar">
-            <span>File</span>
-            <span>Edit</span>
-            <span>View</span>
-            <span>Options</span>
-            <span>Help</span>
-        </div>
-        
-        <div class="toolbar">
-            <button>🔙 Back</button>
-            <button>🔄 Refresh</button>
-            <button>🏠 Home</button>
-            <button>🔍 Search</button>
-            <button>📥 Download</button>
-        </div>
-        
-        <div class="content">
-            <div class="header-section">
-                <h1>▼ TRENDPREDICT v1.0 ▼</h1>
-                <p>&gt;&gt; AI-Powered Cultural Aesthetic Tracker &lt;&lt;</p>
-                <p style="font-size: 14px; margin-top: 10px;">
-                    Real-time fashion trend analysis + generative design system
-                </p>
-            </div>
-            
-            <div class="meta-info">
-                <strong>System Status:</strong> ONLINE ✓ | 
-                <strong>Generated:</strong> 2026-01-06 | 
-                <strong>Method:</strong> TREND-BASED |
-                <strong>Outfits:</strong> 3 | 
-                <strong>Data Source:</strong> Reddit Fashion (12 communities) + 1,500+ articles
-            </div>
-            
-            <div class="outfit-grid">
-
-                <div class="outfit-window">
-                    <div class="outfit-title-bar">
-                        OUTFIT_01.exe
-                    </div>
-                    <div class="outfit-content">
-                        <div class="outfit-image">
-                            <img src="https://oaidalleapiprodscus.blob.core.windows.net/private/org-mVb4EBbbXato1mOlNIk9ewP6/user-vDU79gbnGBbv76qOZyCyEjVX/img-hVrujjPFAh3Eazi4xaSS7IrC.png?st=2026-01-06T17%3A12%3A56Z&se=2026-01-06T19%3A12%3A56Z&sp=r&sv=2024-08-04&sr=b&rscd=inline&rsct=image/png&skoid=77e5a8ec-6bd1-4477-8afc-16703a64f029&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-01-06T17%3A30%3A21Z&ske=2026-01-07T17%3A30%3A21Z&sks=b&skv=2024-08-04&sig=RtueUQH/VT5ITO1%2BQtDRjkrXcQoCNFw4fgF84cCed9w%3D" alt="Outfit 1">
-                        </div>
-                        
-                        <div class="info-box">
-                            <div class="field-row">
-                                <span class="field-label">HERO PIECE:</span>
-                                <span>LEATHER JACKET<span class="hero-badge">TRENDING</span></span>
-                            </div>
-                            <div class="field-row">
-                                <span class="field-label">MENTIONS:</span>
-                                <span style="color: #008000;">5 posts</span>
-                            </div>
-                            <div class="field-row">
-                                <span class="field-label">STATUS:</span>
-                                <span style="color: #008000;">● EMERGING</span>
-                            </div>
-                        </div>
-                        
-                        <div class="info-box">
-                            <div style="font-weight: bold; margin-bottom: 4px;">COLOR PALETTE:</div>
-                            <div class="color-palette">
-                                <div class="color-box" style="background-color: white;"></div>
-                                <div class="color-box" style="background-color: black;"></div>
-                                <span style="align-self: center; font-size: 11px;">
-                                    white + black
-                                </span>
-                            </div>
-                        </div>
-                        
-                        <div class="component-list">
-                            <div style="font-weight: bold; margin-bottom: 6px;">OUTFIT_DESCRIPTION.txt</div>
-                            <div style="font-size: 10px; line-height: 1.4;">
-                                Full body fashion photograph. Model wearing leather jacket as the focal piece, paired with black shirt, white pants, black sneakers. Clean minimalist studio background. Natural lighting. Contemporary ...
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="outfit-window">
-                    <div class="outfit-title-bar">
-                        OUTFIT_02.exe
-                    </div>
-                    <div class="outfit-content">
-                        <div class="outfit-image">
-                            <img src="https://oaidalleapiprodscus.blob.core.windows.net/private/org-mVb4EBbbXato1mOlNIk9ewP6/user-vDU79gbnGBbv76qOZyCyEjVX/img-2mDWl2W67Bqpl4erSGxJK60I.png?st=2026-01-06T17%3A13%3A09Z&se=2026-01-06T19%3A13%3A09Z&sp=r&sv=2024-08-04&sr=b&rscd=inline&rsct=image/png&skoid=13da7400-b3f7-4f8c-9cba-908fecbd114c&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-01-06T15%3A49%3A23Z&ske=2026-01-07T15%3A49%3A23Z&sks=b&skv=2024-08-04&sig=e4MWuQSwJratZazOMf/pt7QyHbjbXI1dVrMEggMlv6w%3D" alt="Outfit 2">
-                        </div>
-                        
-                        <div class="info-box">
-                            <div class="field-row">
-                                <span class="field-label">HERO PIECE:</span>
-                                <span>MINI BAG<span class="hero-badge">TRENDING</span></span>
-                            </div>
-                            <div class="field-row">
-                                <span class="field-label">MENTIONS:</span>
-                                <span style="color: #008000;">5 posts</span>
-                            </div>
-                            <div class="field-row">
-                                <span class="field-label">STATUS:</span>
-                                <span style="color: #008000;">● EMERGING</span>
-                            </div>
-                        </div>
-                        
-                        <div class="info-box">
-                            <div style="font-weight: bold; margin-bottom: 4px;">COLOR PALETTE:</div>
-                            <div class="color-palette">
-                                <div class="color-box" style="background-color: white;"></div>
-                                <div class="color-box" style="background-color: black;"></div>
-                                <span style="align-self: center; font-size: 11px;">
-                                    white + black
-                                </span>
-                            </div>
-                        </div>
-                        
-                        <div class="component-list">
-                            <div style="font-weight: bold; margin-bottom: 6px;">OUTFIT_DESCRIPTION.txt</div>
-                            <div style="font-size: 10px; line-height: 1.4;">
-                                Full body fashion photograph. Model wearing mini bag as the focal piece, paired with white shirt, white pants, black sneakers. Clean minimalist studio background. Natural lighting. Contemporary fashio...
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="outfit-window">
-                    <div class="outfit-title-bar">
-                        OUTFIT_03.exe
-                    </div>
-                    <div class="outfit-content">
-                        <div class="outfit-image">
-                            <img src="https://oaidalleapiprodscus.blob.core.windows.net/private/org-mVb4EBbbXato1mOlNIk9ewP6/user-vDU79gbnGBbv76qOZyCyEjVX/img-5AuZ8HhW56rGySp09Hy3ZImo.png?st=2026-01-06T17%3A13%3A26Z&se=2026-01-06T19%3A13%3A26Z&sp=r&sv=2024-08-04&sr=b&rscd=inline&rsct=image/png&skoid=9346e9b9-5d29-4d37-a0a9-c6f95f09f79d&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2026-01-06T17%3A51%3A25Z&ske=2026-01-07T17%3A51%3A25Z&sks=b&skv=2024-08-04&sig=8JUilCMjxW1mAOJ/9JUxJH8c7rzyVx/7C3cAP0I888I%3D" alt="Outfit 3">
-                        </div>
-                        
-                        <div class="info-box">
-                            <div class="field-row">
-                                <span class="field-label">HERO PIECE:</span>
-                                <span>LEATHER BAG<span class="hero-badge">TRENDING</span></span>
-                            </div>
-                            <div class="field-row">
-                                <span class="field-label">MENTIONS:</span>
-                                <span style="color: #008000;">4 posts</span>
-                            </div>
-                            <div class="field-row">
-                                <span class="field-label">STATUS:</span>
-                                <span style="color: #008000;">● EMERGING</span>
-                            </div>
-                        </div>
-                        
-                        <div class="info-box">
-                            <div style="font-weight: bold; margin-bottom: 4px;">COLOR PALETTE:</div>
-                            <div class="color-palette">
-                                <div class="color-box" style="background-color: white;"></div>
-                                <div class="color-box" style="background-color: black;"></div>
-                                <span style="align-self: center; font-size: 11px;">
-                                    white + black
-                                </span>
-                            </div>
-                        </div>
-                        
-                        <div class="component-list">
-                            <div style="font-weight: bold; margin-bottom: 6px;">OUTFIT_DESCRIPTION.txt</div>
-                            <div style="font-size: 10px; line-height: 1.4;">
-                                Full body fashion photograph. Model wearing leather bag as the focal piece, paired with white shirt, white pants, black sneakers. Clean minimalist studio background. Natural lighting. Contemporary fas...
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-        
-        <div class="status-bar">
-            <div class="status-panel">Ready</div>
-            <div class="status-panel">3 objects</div>
-            <div class="status-panel">© 2025 TrendPredict</div>
-        </div>
-    </div>
+        <form id="search-form" role="search">
+            <input id="search" type="search" placeholder="Search" autocomplete="off" aria-label="Search" enterkeyhint="search">
+        </form>
+        <p id="note"></p>
+        <ul id="results"></ul>
+    </main>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="app.js"></script>
 </body>
 </html>
